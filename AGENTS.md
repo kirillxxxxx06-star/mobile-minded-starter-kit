@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+
+- **Two apps, one backend.** `expo/` is the PULSE phone app; the root TanStack Start app is the admin console and the phone's backend. Why: the owner manages the rating on the web and the app only shows it.
+- **Draft, then publish.** The console edits `rating_entries` (the draft); `publish_rating()` snapshots it into `published_ratings`, and the phone reads only the latest snapshot through `/api/public/rating`. Why: nothing reaches the app until the owner publishes.
+- **Admin by role, checked in the database.** Access is the `admin` role in `user_roles` via `has_role`, enforced by RLS and again in server functions; the console UI check is only for display. Why: a UI check alone protects nothing.
+- **YouTube data comes from the server.** `src/lib/youtube.server.ts` uses the YouTube Data API when the `YOUTUBE_API_KEY` secret is set and public oEmbed otherwise. Why: the key can be added later without code changes.
+- **Statuette art lives once.** The ten cut-outs are in `expo/assets/awards/`; the console uses CDN pointers in `src/assets/awards/` made from the same files. Why: place N must show the owner's image N everywhere.
+- **Phone display type is Unbounded** (`display` in `expo/lib/theme.ts`); reading text stays in the system face. Why: one geometric face with Cyrillic for the wordmark and numerals.

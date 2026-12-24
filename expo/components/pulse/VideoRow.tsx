@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { Text, View } from "react-native";
 
 import { ZoomLink } from "@/components/ui/ZoomLink";
-import { AWARDS, cover, type Video } from "@/lib/rating";
+import { awardFor, cover, type Video } from "@/lib/rating";
 import { useAppState } from "@/lib/store";
 import { display, useThemeColors } from "@/lib/theme";
 
@@ -18,7 +18,7 @@ export function VideoRow({ video, place, width }: { video: Video; place?: number
     >
       {place ? (
         <>
-          <Image source={AWARDS[place - 1]} contentFit="contain" style={{ width: 52, height: 76 }} />
+          <Image source={awardFor(video, place)} contentFit="contain" style={{ width: 52, height: 76 }} />
           <Text
             style={{
               width: 38,
@@ -42,7 +42,7 @@ export function VideoRow({ video, place, width }: { video: Video; place?: number
         </Text>
       </View>
       <Image
-        source={{ uri: cover(video.id, true) }}
+        source={{ uri: cover(video, true) }}
         contentFit="cover"
         transition={potato ? 0 : 200}
         style={{

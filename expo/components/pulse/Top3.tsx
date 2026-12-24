@@ -12,7 +12,7 @@ import Animated, {
 } from "react-native-reanimated";
 
 import { ZoomLink } from "@/components/ui/ZoomLink";
-import { AWARDS, cover, type Video } from "@/lib/rating";
+import { awardFor, cover, type Video } from "@/lib/rating";
 import { useAppState, useCalm } from "@/lib/store";
 import { symbolProps } from "@/lib/symbols";
 import { display, radius, useAppColorScheme, useThemeColors } from "@/lib/theme";
@@ -155,7 +155,7 @@ function LeaderCard({
       >
         <View style={{ flexDirection: "row", alignItems: "flex-end", justifyContent: "space-between" }}>
           <Image
-            source={AWARDS[place - 1]}
+            source={awardFor(video, place)}
             contentFit="contain"
             accessibilityLabel={`Статуэтка за ${place} место`}
             style={{ width: first ? 150 : 128, height: first ? 204 : 176 }}
@@ -178,7 +178,7 @@ function LeaderCard({
           </View>
         </View>
         <Image
-          source={{ uri: cover(video.id, potato) }}
+          source={{ uri: cover(video, potato) }}
           contentFit="cover"
           transition={potato ? 0 : 200}
           style={{

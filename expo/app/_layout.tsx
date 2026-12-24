@@ -10,6 +10,7 @@ import { useLayoutEffect } from "react";
 import { Platform } from "react-native";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 
+import { LovableApiGate } from "../components/lovable-api-gate";
 import { LovablePreviewErrorReporter } from "../components/lovable-preview-error-reporter";
 import { isEmbeddedWeb, LovablePreviewSafeArea } from "../components/lovable-preview-safe-area";
 import { LovablePreviewTextSelection } from "../components/lovable-preview-text-selection";
@@ -96,6 +97,7 @@ export default function RootLayout() {
                 <ReduceMotionSync />
                 <OSBridge />
                 <StatusBar style="auto" />
+                <LovableApiGate>
                 <ExpandHost>
                   <Stack
                     screenOptions={{
@@ -109,6 +111,7 @@ export default function RootLayout() {
                     <Stack.Screen name="account" options={{ ...sheetHeader, title: "Тестовый аккаунт" }} />
                   </Stack>
                 </ExpandHost>
+                </LovableApiGate>
                 <ToastHost />
               </ThemeProvider>
             </LovableSimulatorGuard>

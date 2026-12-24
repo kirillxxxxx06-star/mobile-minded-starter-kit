@@ -1,5 +1,8 @@
 # Roadmap
-- [ ] Build the PULSE phone app (rating, search, guide, video page, test profile, Potato mode)
-- [x] Cut the 10 statuettes from the uploaded collection image and use them for places 1-10
-- [ ] PULSE admin console (web, admin-only real sign-in): add/remove/edit TOP-10 videos, reorder places, fetch title/cover from a YouTube link or ID, manual edits, statuette per place, preview and publish to the app; room for the YouTube API later (admin email: kirillxxxxx06@gmail.com)
-- [ ] Phone app reads the published TOP-10 from the console instead of sample videos
+- [x] PULSE phone app (rating, search, guide, video page, test profile, Potato mode)
+- [x] The 10 statuettes cut from the owner's collection image, places 1-10
+- [x] Admin console: admin-only sign-in, add/remove/edit/reorder, YouTube lookup, statuette per place, preview, publish
+- [x] Phone app reads the published TOP-10
+- [ ] Owner: create the admin account in the console ("Первый вход") with kirillxxxxx06@gmail.com and confirm the email, then replace the example videos and publish
+- [ ] Optional: add a YOUTUBE_API_KEY secret so descriptions are fetched automatically (waiting on the owner's key)
+- [ ] Not checked yet: the app on a real iPhone/Android, and the app receiving a newly published rating

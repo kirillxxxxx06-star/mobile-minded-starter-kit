@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { GlassButton } from "@/components/ui/GlassButton";
 import { ZoomTarget } from "@/components/ui/ZoomLink";
 import { readable } from "@/lib/layout";
-import { AWARDS, cover, useRating, watchUrl } from "@/lib/rating";
+import { awardFor, cover, useRating, watchUrl } from "@/lib/rating";
 import { useAppState } from "@/lib/store";
 import { display, useAppColorScheme, useThemeColors } from "@/lib/theme";
 
@@ -27,7 +27,7 @@ export default function VideoScreen() {
     <ScrollView className="flex-1 bg-background" contentContainerStyle={{ paddingBottom: insets.bottom + 32 }}>
       <ZoomTarget style={{ backgroundColor: c.crystal, paddingTop: insets.top }}>
         <Image
-          source={{ uri: cover(params.id, potato) }}
+          source={{ uri: cover(ranked ?? { id: params.id }, potato) }}
           contentFit="cover"
           accessibilityLabel={`Обложка: ${title}`}
           style={{ width: "100%", maxWidth: 900, alignSelf: "center", aspectRatio: 16 / 9 }}
@@ -37,7 +37,7 @@ export default function VideoScreen() {
         {place ? (
           <View style={{ marginTop: 12, flexDirection: "row", alignItems: "center", gap: 16 }}>
             <Image
-              source={AWARDS[place - 1]}
+              source={awardFor(ranked, place)}
               contentFit="contain"
               accessibilityLabel={`Статуэтка за ${place} место`}
               style={{ width: 120, height: 164 }}

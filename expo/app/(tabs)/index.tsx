@@ -126,7 +126,7 @@ export default function RatingScreen() {
               returnKeyType="search"
               autoCapitalize="none"
               autoCorrect={false}
-              style={{ flex: 1, minHeight: 44, fontSize: 17, color: c.foreground }}
+              style={{ flex: 1, minWidth: 0, minHeight: 44, fontSize: 17, color: c.foreground }}
             />
             {text ? (
               <Pressable
@@ -270,9 +270,6 @@ export default function RatingScreen() {
               </View>
             ))}
           </View>
-          <Text style={{ marginTop: 32, fontSize: 13, lineHeight: 18, color: c.mutedForeground }}>
-            Пример рейтинга: настоящий появится после публикации из консоли PULSE.
-          </Text>
         </Animated.View>
       </ScrollView>
     </KeyboardAvoidingView>
