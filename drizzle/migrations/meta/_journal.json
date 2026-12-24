@@ -8,6 +8,13 @@
       "when": 1798155400273,
       "tag": "0000_pulse_rating_console",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798156180612,
+      "tag": "0001_pulse_user_accounts",
+      "breakpoints": true
     }
   ]
 }

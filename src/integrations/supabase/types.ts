@@ -14,6 +14,120 @@ export type Database = {
   }
   public: {
     Tables: {
+      collection_items: {
+        Row: {
+          added_at: string
+          channel: string
+          collection_id: string
+          cover_url: string
+          title: string
+          user_id: string
+          youtube_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          added_at?: string
+          channel?: string
+          collection_id: string
+          cover_url?: string
+          title?: string
+          user_id?: string
+          youtube_id: string
+        }
+        Update: {
+          added_at?: string
+          channel?: string
+          collection_id?: string
+          cover_url?: string
+          title?: string
+          user_id?: string
+          youtube_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "collection_items_collection_id_fkey"
+            columns: ["collection_id"]
+            isOneToOne: false
+            referencedRelation: "collections"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      collections: {
+        Row: {
+          created_at: string
+          id: string
+          name: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          name: string
+          user_id?: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          name?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      favorites: {
+        Row: {
+          channel: string
+          cover_url: string
+          created_at: string
+          title: string
+          user_id: string
+          youtube_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel?: string
+          cover_url?: string
+          created_at?: string
+          title?: string
+          user_id?: string
+          youtube_id: string
+        }
+        Update: {
+          channel?: string
+          cover_url?: string
+          created_at?: string
+          title?: string
+          user_id?: string
+          youtube_id?: string
+        }
+        Relationships: []
+      }
+      profiles: {
+        Row: {
+          avatar_path: string
+          created_at: string
+          display_name: string
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          avatar_path?: string
+          created_at?: string
+          display_name?: string
+          id: string
+          updated_at?: string
+        }
+        Update: {
+          avatar_path?: string
+          created_at?: string
+          display_name?: string
+          id?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       published_ratings: {
         Row: {
           entries: NonNullable<Json>
@@ -92,6 +206,34 @@ export type Database = {
           id?: string
           role?: Database["public"]["Enums"]["app_role"]
           user_id?: string
+        }
+        Relationships: []
+      }
+      watch_history: {
+        Row: {
+          channel: string
+          cover_url: string
+          title: string
+          user_id: string
+          watched_at: string
+          youtube_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          channel?: string
+          cover_url?: string
+          title?: string
+          user_id?: string
+          watched_at?: string
+          youtube_id: string
+        }
+        Update: {
+          channel?: string
+          cover_url?: string
+          title?: string
+          user_id?: string
+          watched_at?: string
+          youtube_id?: string
         }
         Relationships: []
       }
