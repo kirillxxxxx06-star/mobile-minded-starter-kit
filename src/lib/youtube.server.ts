@@ -65,3 +65,55 @@ export async function loadVideoMeta(youtubeId: string, apiKey: string | undefine
     return { ok: false, reason: "unavailable" };
   }
 }
+
+export type FoundVideo = { youtubeId: string; title: string; channel: string; coverUrl: string };
+export type VideoSearchResult =
+  | { status: "ok"; videos: FoundVideo[] }
+  // No YouTube Data API key is set, so searching all of YouTube is not possible yet.
+  | { status: "no_key" }
+  | { status: "unavailable" };
+
+function decodeEntities(text: string): string {
+  return text
+    .replace(/&amp;/g, "&")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">");
+}
+
+/** Videos on YouTube matching a title, through the official YouTube Data API. */
+export async function searchYouTube(query: string, apiKey: string | undefined): Promise<VideoSearchResult> {
+  if (!apiKey) return { status: "no_key" };
+  try {
+    const url =
+      "https://www.googleapis.com/youtube/v3/search?part=snippet&type=video&videoEmbeddable=true&maxResults=12" +
+      `&q=${encodeURIComponent(query)}&key=${encodeURIComponent(apiKey)}`;
+    const response = await fetch(url);
+    if (!response.ok) {
+      console.error(`[youtube] search answered ${response.status}`);
+      return { status: "unavailable" };
+    }
+    const body = (await response.json()) as {
+      items?: {
+        id?: { videoId?: string };
+        snippet?: { title?: string; channelTitle?: string; thumbnails?: { high?: { url?: string } } };
+      }[];
+    };
+    const videos: FoundVideo[] = [];
+    for (const item of body.items ?? []) {
+      const youtubeId = item.id?.videoId;
+      if (!youtubeId) continue;
+      videos.push({
+        youtubeId,
+        title: decodeEntities(item.snippet?.title ?? "").slice(0, 200),
+        channel: decodeEntities(item.snippet?.channelTitle ?? "").slice(0, 200),
+        coverUrl: item.snippet?.thumbnails?.high?.url ?? `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`,
+      });
+    }
+    return { status: "ok", videos };
+  } catch (error) {
+    console.error("[youtube] search failed", error);
+    return { status: "unavailable" };
+  }
+}
